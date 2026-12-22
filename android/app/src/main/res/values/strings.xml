@@ -46,5 +46,5 @@
     <string name="update_data_safe_note">Upgrading keeps the same package ID and signing certificate so your Quran progress, bookmarks, and preferences are preserved.</string>
     <string name="about_title">About NOOR AI</string>
     <string name="about_subtitle">Islamic educational platform for children, adults, families, and elderly learners.</string>
-    <string name="about_free_notice">100% free forever — no subscriptions, paywalls, or paid updates.</string>
+    <string name="about_free_notice">100%% free forever — no subscriptions, paywalls, or paid updates.</string>
 </resources>

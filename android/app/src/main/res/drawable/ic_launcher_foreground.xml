@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer satin gold 8-point Islamic star (two rotated squares inside safe zone) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E0B94C"
+        android:strokeWidth="2.4"
+        android:pathData="M37,37h34v34h-34z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E0B94C"
+        android:strokeWidth="2.4"
+        android:pathData="M54,30L78,54L54,78L30,54Z" />
+    <!-- Centered inner emblem representing light (Noor) -->
+    <path
+        android:fillColor="#FCF7E8"
+        android:pathData="M54,40L57.5,50.5L68,54L57.5,57.5L54,68L50.5,57.5L40,54L50.5,50.5Z" />
+</vector>

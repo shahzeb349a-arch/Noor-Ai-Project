@@ -1,0 +1,14 @@
+{
+  "appName": "NOOR AI",
+  "platform": "web",
+  "version": "1.0.0",
+  "buildId": "2026.12.21-1",
+  "releaseDate": "2026-12-21",
+  "releaseNotes": [
+    "Complete 114-Surah, 6,236-Ayah Indo-Pak Quran reader with DigitalKhatt IndoPak font.",
+    "Continuous 13-line style Mushaf page scrolling, verse-by-verse mode, and Urdu/English/Arabic translations.",
+    "Worldwide GPS and offline astronomical prayer times with DST-aware time zones.",
+    "In-app Update Center and About / Version section."
+  ],
+  "freeForever": true
+}

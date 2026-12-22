@@ -1,0 +1,86 @@
+name: Android APK & Verification CI
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-ci.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-verify:
+    name: Build Debug APK, Lint & JUnit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Run JUnit unit tests (debug)
+        run: >
+          gradle --no-daemon testDebugUnitTest
+          -PnoorGithubOwner="${{ github.repository_owner }}"
+          -PnoorGithubRepo="${{ github.event.repository.name }}"
+
+      - name: Run Android Lint (debug)
+        run: >
+          gradle --no-daemon lintDebug
+          -PnoorGithubOwner="${{ github.repository_owner }}"
+          -PnoorGithubRepo="${{ github.event.repository.name }}"
+
+      - name: Build Android Debug APK
+        run: >
+          gradle --no-daemon assembleDebug
+          -PnoorGithubOwner="${{ github.repository_owner }}"
+          -PnoorGithubRepo="${{ github.event.repository.name }}"
+
+      - name: Upload Debug APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: noor-ai-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+
+      - name: Upload JUnit Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-junit-report
+          path: android/app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload Android Lint Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-lint-report
+          path: android/app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+          retention-days: 14

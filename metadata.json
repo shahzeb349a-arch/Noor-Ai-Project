@@ -1,0 +1,10 @@
+{
+  "name": "NOOR AI (نور)",
+  "description": "Free, offline-capable Islamic educational platform for children, adults, families, and elderly learners with multilingual RTL support and verified sources.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

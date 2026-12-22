@@ -76,6 +76,15 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             if (savedTs != null && savedTs > 0L) {
                 _uiState.update { it.copy(lastCheckedEpochMs = savedTs) }
             }
+
+            // Automatically check for a new release when the app opens, at most once every 12 hours.
+            // Downloading and installing still require the user's explicit action.
+            val now = System.currentTimeMillis()
+            if (savedTs == null || savedTs <= 0L ||
+                savedTs > now || now - savedTs >= AUTO_CHECK_INTERVAL_MS
+            ) {
+                checkForUpdates()
+            }
         }
     }
 
@@ -301,6 +310,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
     companion object {
+        private const val AUTO_CHECK_INTERVAL_MS = 12L * 60L * 60L * 1000L
         private val KEY_LAST_CHECKED_MS = longPreferencesKey("last_checked_epoch_ms")
     }
 }
